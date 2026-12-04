@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزوه جامع و تعاملی ریاضی گسسته + بانک سوالات امتحانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2fa;
+      --text: #162032;
+      --muted: #5a677d;
+      --border: #dce3f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --warn: #b45309;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #293548;
+      --primary: #60a5fa;
+      --primary-dark: #3b82f6;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+    }
+    .search-box input {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      width: 220px;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { opacity: 0.92; color: #fff; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 60px;
+      padding: 0 16px;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .section-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
+    .card h3 {
+      margin: 18px 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    /* Math & Formulas */
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      direction: ltr;
+      display: inline-block;
+      unicode-bidi: embed;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.02em;
+    }
+    .formula-box {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 4px;
+      font-size: 0.92em;
+    }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+    .frac .den { padding: 1px 4px 0; }
+
+    /* Callouts */
+    .note {
+      background: var(--warn-soft);
+      border-right: 4px solid var(--warn);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+    .tip {
+      background: var(--accent-soft);
+      border-right: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+    .example-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: center;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .val-T { color: var(--success); font-weight: 800; }
+    .val-F { color: var(--danger); font-weight: 800; }
+
+    /* Lists */
+    ul, ol { padding-right: 22px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+
+    /* Interactive Lab Styles */
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .lab-controls input, .lab-controls select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .sieve-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      direction: ltr;
+    }
+    .sieve-cell {
+      padding: 6px 4px;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .sieve-prime { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+    .sieve-cut-2 { background: rgba(239, 68, 68, 0.14); color: var(--danger); text-decoration: line-through; }
+    .sieve-cut-3 { background: rgba(245, 158, 11, 0.16); color: var(--warn); text-decoration: line-through; }
+    .sieve-cut-5 { background: rgba(168, 85, 247, 0.16); color: #9333ea; text-decoration: line-through; }
+    .sieve-cut-other { background: rgba(100, 116, 139, 0.18); color: var(--muted); text-decoration: line-through; }
+
+    .svg-stage {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    /* Quiz Styles */
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    .score-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+    .q-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+      background: var(--surface-2);
+    }
+    .opt-label:hover { border-color: var(--primary); }
+    .opt-label.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+    }
+    .opt-label.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .answer-key {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-right: 4px solid var(--primary);
+      font-size: 0.92rem;
+    }
+    .answer-key.show { display: block; }
+
+    .highlight-hit {
+      outline: 2px solid var(--warn);
+      background: var(--warn-soft) !important;
+    }
+
+    @media print {
+      .topbar, .nav-tabs, .btn, .lab-controls { display: none !important; }
+      .section-panel { display: block !important; }
+      .answer-key { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">∑</div>
+      <div>
+        <h1>جزوه جامع و تعاملی ریاضی گسسته</h1>
+        <span>منطق ریاضی • نظریه اعداد و غربال • نظریه گراف + ۱۵ سوال جدید و کلید تشریحی</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="جستجو در جزوه (مثلاً منتظم، توتولوژی)..." />
+      </div>
+      <button class="btn" id="themeToggle">🌙 حالت شب</button>
+      <button class="btn" onclick="window.print()">🖨️ چاپ / PDF</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="ch1">فصل ۱: منطق و گزاره‌ها</button>
+    <button class="tab-btn" data-tab="ch2">فصل ۲: اعداد اول و غربال</button>
+    <button class="tab-btn" data-tab="ch3">فصل ۳: نظریه گراف (کامل)</button>
+    <button class="tab-btn" data-tab="lab">🧪 آزمایشگاه تعاملی</button>
+    <button class="tab-btn" data-tab="quiz">📝 آزمون جدید + کلید (۱۵ سوال)</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== CHAPTER 1 ==================== -->
+    <section id="ch1" class="section-panel active">
+      <div class="card">
+        <h2>۱. تعریف گزاره، عملگرها، توتولوژی و نقیض</h2>
+        <ul>
+          <li><strong>گزاره (Proposition):</strong> یک جمله خبری که جواب مشخص دارد، سلیقه‌ای نیست و ارزش درستی (<span class="math">T</span>) یا نادرستی (<span class="math">F</span>) آن دقیقاً قابل تعیین است.</li>
+          <li><strong>عطف (<span class="math">p ∧ q</span> یا AND):</strong> فقط زمانی درست (<span class="math">T</span>) است که هر دو گزاره درست باشند.</li>
+          <li><strong>فصل (<span class="math">p ∨ q</span> یا OR):</strong> فقط زمانی نادرست (<span class="math">F</span>) است که هر دو گزاره نادرست باشند.</li>
+          <li><strong>نقیض (<span class="math">~p</span>):</strong> کاملاً مخالف گزاره است و باید تمام حالت‌های ممکن را پوشش دهد.</li>
+          <li><strong>توتولوژی (Tautology):</strong> گزاره مرکبی که در تمام حالت‌های جدول ارزش، همیشه درست (<span class="math">T</span>) است؛ مثل <span class="math">p ∨ ~p</span>.</li>
+          <li><strong>تناقض (Contradiction):</strong> گزاره مرکبی که همیشه نادرست (<span class="math">F</span>) است؛ مثل <span class="math">p ∧ ~p</span>.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="math">p</span></th>
+                <th><span class="math">q</span></th>
+                <th><span class="math">~p</span></th>
+                <th><span class="math">p ∧ q</span></th>
+                <th><span class="math">p ∨ q</span></th>
+                <th><span class="math">p → q</span></th>
+                <th><span class="math">p ↔ q</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="val-T">T</td><td class="val-T">T</td><td class="val-F">F</td><td class="val-T">T</td><td class="val-T">T</td><td class="val-T">T</td><td class="val-T">T</td></tr>
+              <tr><td class="val-T">T</td><td class="val-F">F</td><td class="val-F">F</td><td class="val-F">F</td><td class="val-T">T</td><td class="val-F">F</td><td class="val-F">F</td></tr>
+              <tr><td class="val-F">F</td><td class="val-T">T</td><td class="val-T">T</td><td class="val-F">F</td><td class="val-T">T</td><td class="val-T">T</td><td class="val-F">F</td></tr>
+              <tr><td class="val-F">F</td><td class="val-F">F</td><td class="val-T">T</td><td class="val-F">F</td><td class="val-F">F</td><td class="val-T">T</td><td class="val-T">T</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>۲. سورها و نقیض جملات سوردار</h2>
+        <p>هنگام نقیض کردن یک گزاره سوردار، <strong>هم سور جمله و هم فعل جمله معکوس می‌شوند</strong>:</p>
+        <ul>
+          <li>سور عمومی (<strong>هر / همه</strong> <span class="math">∀</span>) ⇄ سور وجودی (<strong>وجود دارد / حداقل یک</strong> <span class="math">∃</span>)</li>
+        </ul>
+        <div class="example-box">
+          <span class="example-title">مثال جزوه:</span>
+          گزاره اصلی: «مجموع زوایای داخلی <strong>هر</strong> مثلث ۱۸۰ درجه <strong>است</strong>.»<br>
+          نقیض گزاره: «مثلثی <strong>وجود دارد</strong> که مجموع زوایای داخلی آن ۱۸۰ درجه <strong>نیست</strong>.»
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>۳. هم‌ارزی‌های مهم، گزاره شرطی و دوشرطی</h2>
+        <div class="grid-2">
+          <div class="example-box">
+            <span class="example-title">قوانین مهم هم‌ارزی منطقی (≡)</span>
+            <ul>
+              <li>خودتوانی: <span class="math">p ∧ p ≡ p</span> و <span class="math">p ∨ p ≡ p</span></li>
+              <li>نقیض مضاعف: <span class="math">~(~p) ≡ p</span></li>
+              <li>خنثی و جذب: <span class="math">p ∧ T ≡ p</span> ، <span class="math">p ∨ F ≡ p</span> ، <span class="math">p ∧ F ≡ F</span> ، <span class="math">p ∨ T ≡ T</span></li>
+              <li>توزیع‌پذیری: <span class="math">p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)</span></li>
+              <li>قوانین دمورگان: <span class="math">~(p ∨ q) ≡ ~p ∧ ~q</span> و <span class="math">~(p ∧ q) ≡ ~p ∨ ~q</span></li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="example-title">نکات طلایی شرطی (<span class="math">p → q</span>) و دوشرطی (<span class="math">p ↔ q</span>)</span>
+            <ul>
+              <li>در <span class="math">p → q</span>: <span class="math">p</span> فرض (شرط <strong>کافی</strong> برای <span class="math">q</span>) و <span class="math">q</span> حکم (شرط <strong>لازم</strong> برای <span class="math">p</span>) است.</li>
+              <li>شرطی فقط وقتی فرض <span class="math">T</span> و حکم <span class="math">F</span> باشد نادرست است. اگر فرض <span class="math">F</span> باشد، شرطی همیشه <span class="math">T</span> است!</li>
+              <li>تبدیل شرطی به فصل: <span class="math">(p → q) ≡ (~p ∨ q)</span></li>
+              <li><strong>نقیض عکس گزاره:</strong> <span class="math">(p → q) ≡ (~q → ~p)</span> (همیشه با خود گزاره هم‌ارز است، اما عکس گزاره <span class="math">q → p</span> هم‌ارز نیست).</li>
+              <li><strong>دوشرطی:</strong> شرط لازم و کافی است. دو ویژگی مهم دارد: ۱) قابلیت جابه‌جایی <span class="math">(p ↔ q) ≡ (q ↔ p)</span> ، ۲) نقیض کردن هر دو طرف <span class="math">(p ↔ q) ≡ (~p ↔ ~q)</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>اولویت عملگرهای منطقی (از بالاترین به پایین‌ترین)</h3>
+        <div class="tip">
+          <strong>۱) پرانتز <span class="math">( )</span></strong> ← <strong>۲) نقیض <span class="math">~</span></strong> ← <strong>۳) عطف <span class="math">∧</span></strong> ← <strong>۴) فصل <span class="math">∨</span></strong> ← <strong>۵) یای انحصاری <span class="math">⊕</span></strong> ← <strong>۶) شرطی <span class="math">→</span></strong> ← <strong>۷) دوشرطی <span class="math">↔</span></strong>.
+          <br>در صورت وجود چند عملگر با اولویت یکسان، محاسبه از <strong>چپ به راست</strong> انجام می‌شود.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2 ==================== -->
+    <section id="ch2" class="section-panel">
+      <div class="card">
+        <h2>۱. اعداد اول، بخش‌پذیری و سه‌قلوهای اول</h2>
+        <ul>
+          <li><strong>عدد اول:</strong> عدد طبیعی بزرگ‌تر از ۱ که دقیقاً دو شمارنده مثبت (۱ و خودش) دارد. عدد <strong>۱</strong> نه اول است و نه مرکب.</li>
+          <li><strong>قواعد بخش‌پذیری:</strong>
+            <ul>
+              <li>بر <strong>۲</strong>: رقم یکان زوج باشد.</li>
+              <li>بر <strong>۳</strong>: مجموع ارقام بر ۳ بخش‌پذیر باشد.</li>
+              <li>بر <strong>۵</strong>: رقم یکان ۰ یا ۵ باشد.</li>
+              <li>بر <strong>۷</strong>: دو برابر رقم یکان را از عدد باقی‌مانده کم می‌کنیم؛ اگر حاصل مضرب ۷ بود، عدد بر ۷ بخش‌پذیر است.</li>
+            </ul>
+          </li>
+          <li><strong>دوقلوهای اول:</strong> دو عدد اول با اختلاف ۲ (مثل ۳ و ۵، یا ۵ و ۷، یا ۱۱ و ۱۳).</li>
+          <li><strong>اثبات عدم وجود سه‌قلوی اول غیر از (۳، ۵، ۷):</strong> هر سه عدد فرد متوالی به شکل <span class="math">n, n+2, n+4</span> هستند. باقیمانده <span class="math">n</span> بر ۳ یا ۰، یا ۱ و یا ۲ است؛ در نتیجه دقیقاً یکی از این سه عدد مضرب ۳ می‌شود. اگر <span class="math">n > 3</span> باشد آن عدد مرکب است. پس تنها سه‌قلوی اول جهان <strong>۳، ۵ و ۷</strong> است.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>۲. غربال اراتوستن و فرمول دنباله حسابی</h2>
+        <div class="formula-box">
+          a<sub>n</sub> = a<sub>1</sub> + (n - 1)d &nbsp;&nbsp;⟹&nbsp;&nbsp; n = <span class="frac"><span class="num">a<sub>n</sub> - a<sub>1</sub></span><span class="den">d</span></span> + 1
+        </div>
+        <div class="note">
+          <strong>۴ قانون طلایی غربال اراتوستن در بازه <span class="math">[A, B]</span>:</strong>
+          <ol>
+            <li>خط زدن فقط برای اعداد اول <span class="math">p</span> انجام می‌شود که مجذورشان داخل یا کوچکتر از انتهای بازه باشد (<span class="math">p² ≤ B</span>).</li>
+            <li>اولین عددی که عدد اول <span class="math">p</span> در غربال استاندارد (از ۱) خط می‌زند، <strong><span class="math">p²</span></strong> است.</li>
+            <li>هر عددی که در تجزیه آن <strong>عامل اول کوچک‌تری</strong> وجود داشته باشد، زودتر خط می‌خورد.</li>
+            <li>برای تشخیص اول بودن یک عدد مثل <strong>۲۵۱</strong>: کافی است بخش‌پذیری آن را فقط بر اعداد اول کوچکتر یا مساوی <span class="math">√251 ≈ 15.8</span> بررسی کنیم (یعنی ۲، ۳، ۵، ۷، ۱۱، ۱۳ ← حداکثر ۶ تقسیم). چون بر هیچ‌کدام بخش‌پذیر نیست، ۲۵۱ اول است.</li>
+          </ol>
+        </div>
+
+        <h3>مرور کامل مسئله جامع غربال جزوه (بازه ۱۲۲ تا ۲۸۸)</h3>
+        <div class="example-box">
+          <span class="example-title">تحلیل گام‌به‌گام بازه ۱۲۲ تا ۲۸۸ (کل اعداد = ۲۸۸ - ۱۲۲ + ۱ = ۱۶۷ عدد):</span>
+          <ul>
+            <li><strong>اعداد اولی که در این بازه خط می‌زنند:</strong> چون <span class="math">13² = 169 ≤ 288</span> ولی <span class="math">17² = 289 > 288</span>، آخرین عدد اولی که خط می‌زند <strong>۱۳</strong> است (اعداد اول خط‌زننده: ۲، ۳، ۵، ۷، ۱۱، ۱۳).</li>
+            <li><strong>گام ۱ (مضارب ۲ / زوج‌ها):</strong> از ۱۲۲ تا ۲۸۸ با گام <span class="math">d=2</span> ← تعداد: <span class="math">(288-122)/2 + 1 = 84</span> عدد.
+              <br>• <strong>۱۳۰ یا ۱۲۵؟</strong> ۱۳۰ چون زوج است در مرحله اول (توسط ۲) خط می‌خورد و زودتر است.
+              <br>• <strong>۱۹۶ چندمین عدد است؟</strong> <span class="math">(196-122)/2 + 1 = 38</span> امین عدد.
+              <br>• <strong>۷۵امین عددی که خط می‌خورد؟</strong> <span class="math">122 + (75-1)×2 = 270</span>.
+              <br>• <strong>۲۸۰ چندمین عدد است؟</strong> <span class="math">(280-122)/2 + 1 = 80</span> امین عدد.
+            </li>
+            <li><strong>گام ۲ (مضارب فرد ۳):</strong> اولین مضرب فرد ۳ عدد ۱۲۳ و آخرین ۲۸۵ با گام <span class="math">d=6</span> ← تعداد: <span class="math">(285-123)/6 + 1 = 28</span> عدد.
+              <br>• <strong>۱۴۱ چندمین عدد است؟</strong> در مضارب ۳ جایگاه <span class="math">(141-123)/6 + 1 = 4</span> است؛ با ۸۴ زوج قبلی می‌شود <strong>۸۸امین عدد</strong>.
+            </li>
+            <li><strong>گام ۳ (مضارب ۵ که بر ۲ و ۳ بخش‌پذیر نیستند):</strong> مضارب فرد ۵ با گام ۱۰ شروع از ۱۲۵ (۱۲۵، ۱۳۵×، ۱۴۵، ۱۵۵، ۱۶۵×، ...). تعداد کل مضارب فرد ۵ برابر ۱۷ و آن‌هایی که مضرب ۱۵ هستند ۶ تا ← <strong>۱۱ عدد</strong> جدید خط می‌خورد.
+              <br>• <strong>۱۴۵ چندمین عدد است؟</strong> بعد از ۱۲۵ (اولی) و رد کردن ۱۳۵ (چون قبلاً با ۳ خط خورده)، ۱۴۵ دومین عدد در گام ۵ است: <span class="math">84 + 28 + 2 = 114</span> امین عدد.
+            </li>
+            <li><strong>گام ۴ (مضارب ۷):</strong> اعدادی که بر ۲، ۳، ۵ بخش‌پذیر نباشند: <span class="math">7×19=133</span>، <span class="math">7×23=161</span>، <span class="math">7×29=203</span>، <span class="math">7×31=217</span>، <span class="math">7×37=259</span>، <span class="math">7×41=287</span> (۶ عدد).</li>
+            <li><strong>گام ۵ (مضارب ۱۱):</strong> <span class="math">11×11=121</span> (خارج بازه)، <span class="math">11×13=143</span>، <span class="math">11×17=187</span>، <span class="math">11×19=209</span>، <span class="math">11×23=253</span> (۴ عدد).</li>
+            <li><strong>گام ۶ (مضارب ۱۳):</strong> <span class="math">13×13=169</span>، <span class="math">13×17=221</span>، <span class="math">13×19=247</span> (۳ عدد). پس آخرین عددی که در این غربال خط می‌خورد <strong>۲۴۷</strong> است.</li>
+            <li><strong>تعداد اعداد اول بازه:</strong> کل خط‌خورده‌ها = <span class="math">84 + 28 + 11 + 6 + 4 + 3 = 136</span> ← پس تعداد اعداد اول = <span class="math">167 - 136 = 31</span> عدد.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 3 ==================== -->
+    <section id="ch3" class="section-panel">
+      <div class="card">
+        <h2>۱. تعاریف پایه و ساختار گراف</h2>
+        <div class="grid-2">
+          <ul>
+            <li><strong>گراف <span class="math">G(V, E)</span>:</strong> شامل مجموعه غیرتهی رئوس (<span class="math">V</span> - Vertex) و مجموعه یال‌ها (<span class="math">E</span> - Edge) است. در دو انتهای هر یال، رأس قرار دارد.</li>
+            <li><strong>مرتبه گراف (<span class="math">p</span>):</strong> تعداد رئوس گراف (<span class="math">p(G) = |V|</span>).</li>
+            <li><strong>اندازه گراف (<span class="math">q</span>):</strong> تعداد یال‌های گراف (<span class="math">q(G) = |E|</span>).</li>
+            <li><strong>طوقه (Loop):</strong> یالی که هر دو انتهای آن به یک رأس واحد متصل است.</li>
+          </ul>
+          <ul>
+            <li><strong>گراف ساده:</strong> گرافی که فاقد <strong>طوقه</strong>، <strong>یال چندگانه (موازی)</strong> و <strong>یال جهت‌دار</strong> باشد.</li>
+            <li><strong>رأس ایزوله (تنها):</strong> رأسی با درجه صفر (هیچ یالی به آن وصل نیست).</li>
+            <li><strong>یک‌ریختی دو گراف:</strong> شرط <strong>لازم</strong> یک‌ریختی برابر بودن مرتبه و اندازه دو گراف است، اما این شرط <strong>کافی نیست</strong> (باید نحوه اتصال رئوس و دنباله درجات نیز متناظر باشد).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>۲. فرمول‌های طلایی و قضایای امتحانی گراف</h2>
+        <div class="grid-2">
+          <div class="formula-box">
+            0 ≤ q ≤ <span class="frac"><span class="num">p(p - 1)</span><span class="den">2</span></span>
+            <div style="font-size:0.8rem; font-family:'Vazirmatn',sans-serif; margin-top:6px;">بازه تعداد یال‌های گراف ساده (حداکثر = گراف کامل K<sub>p</sub>)</div>
+          </div>
+          <div class="formula-box">
+            ∑ deg(v) = 2q
+            <div style="font-size:0.8rem; font-family:'Vazirmatn',sans-serif; margin-top:6px;">قضیه مجموع درجات (لم دست دادن)</div>
+          </div>
+          <div class="formula-box">
+            0 ≤ δ(G) ≤ <span class="frac"><span class="num">2q</span><span class="den">p</span></span> ≤ Δ(G) ≤ p - 1
+            <div style="font-size:0.8rem; font-family:'Vazirmatn',sans-serif; margin-top:6px;">نامساوی کمترین درجه (δ)، میانگین و بیشترین درجه (Δ)</div>
+          </div>
+          <div class="formula-box">
+            2q = p · k &nbsp;&nbsp;⟹&nbsp;&nbsp; q = <span class="frac"><span class="num">p · k</span><span class="den">2</span></span>
+            <div style="font-size:0.8rem; font-family:'Vazirmatn',sans-serif; margin-top:6px;">رابطه اندازه و مرتبه در گراف k-منتظم</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>نتایج حیاتی قضیه مجموع درجات (پرتکرار در امتحان):</strong>
+          <ul>
+            <li>تعداد رئوس با <strong>درجه فرد</strong> در هر گراف، همیشه یک عدد <strong>زوج</strong> (۰، ۲، ۴، ...) است. بنابراین گرافی با تعداد فردی از رئوس فرد <strong>اصلاً وجود ندارد</strong>!</li>
+            <li>اگر مرتبه گراف (<span class="math">p</span>) <strong>فرد</strong> باشد ← تعداد رئوس زوج حتماً <strong>فرد</strong> است.</li>
+            <li>اگر مرتبه گراف (<span class="math">p</span>) <strong>زوج</strong> باشد ← تعداد رئوس زوج حتماً <strong>زوج</strong> است.</li>
+            <li>تعداد قطرهای یک <span class="math">n</span>-ضلعی برابر است با: <span class="math">n(n-1)/2 - n = n(n-3)/2</span>.</li>
+            <li>در گراف <span class="math">k</span>-منتظم، اگر <span class="math">k</span> فرد باشد، مرتبه گراف (<span class="math">p</span>) حتماً باید زوج باشد (مثلاً گراف ۳-منتظم از مرتبه ۵ وجود ندارد).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>۳. جمع‌بندی تیپ‌مسائل حل‌شده استاد در کلاس</h2>
+        <div class="grid-2">
+          <div class="example-box">
+            <span class="example-title">تیپ ۱: مدل‌سازی (مشاغل و مسابقات)</span>
+            <ul>
+              <li><strong>مهمانی ۲۰ نفره:</strong> هر نفر با بقیه یک بار دست می‌دهد ← تعداد دست دادن‌ها: <span class="math">20×19 / 2 = 190</span>.</li>
+              <li><strong>جمع ۱۳ نفره:</strong> آیا هر نفر می‌تواند دقیقاً با ۷ نفر دوست باشد؟ <strong>خیر</strong>؛ چون ۱۳ رأس با درجه ۷ (فرد) داریم و تعداد رئوس فرد نمی‌تواند ۱۳ باشد.</li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="example-title">تیپ ۲: حداقل و حداکثر رئوس ایزوله</span>
+            گراف ساده با <span class="math">p=8, q=3</span>:
+            <ul>
+              <li><strong>حداقل ایزوله:</strong> ۳ یال را کاملاً جدا رسم می‌کنیم (۶ رأس درگیر می‌شوند) ← <span class="math">8 - 6 = 2</span> رأس ایزوله.</li>
+              <li><strong>حداکثر ایزوله:</strong> ۳ یال را در کمترین رأس ممکن جمع می‌کنیم (یک مثلث با ۳ رأس) ← <span class="math">8 - 3 = 5</span> رأس ایزوله.</li>
+            </ul>
+          </div>
+          <div class="example-box">
+            <span class="example-title">تیپ ۳: دستگاه درجات</span>
+            گراف ساده با <span class="math">p=10, q=18</span> و رئوس فقط درجه ۳ یا ۴:
+            <br><span class="math">n + m = 10</span> و <span class="math">3n + 4m = 2(18) = 36</span>
+            <br>با حل دستگاه: <strong>۶ رأس درجه ۴</strong> و <strong>۴ رأس درجه ۳</strong>.
+          </div>
+          <div class="example-box">
+            <span class="example-title">تیپ ۴: نامساوی درجات و وجود گراف</span>
+            آیا گراف ساده با <span class="math">q=20, δ=5, Δ=8</span> وجود دارد؟
+            <br>از <span class="math">5 ≤ 40/p ≤ 8</span> نتیجه می‌شود <span class="math">5 ≤ p ≤ 8</span>.
+            <br>اما از طرفی <span class="math">Δ ≤ p-1 ⇒ 8 ≤ p-1 ⇒ p ≥ 9</span>. تناقض! پس <strong>وجود ندارد</strong>.
+          </div>
+          <div class="example-box">
+            <span class="example-title">تیپ ۵: گراف منتظم و تبدیل به کامل</span>
+            در گراف ۳-منتظم، <span class="math">p + q = 20</span>. چند یال اضافه کنیم تا کامل شود؟
+            <br><span class="math">q = 3p/2 ⇒ p + 3p/2 = 20 ⇒ 5p = 40 ⇒ p = 8, q = 12</span>.
+            <br>یال‌های <span class="math">K<sub>8</sub></span> برابر <span class="math">8×7/2 = 28</span> است ← نیاز به <span class="math">28 - 12 = 16</span> یال جدید.
+          </div>
+          <div class="example-box">
+            <span class="example-title">تیپ ۶: گراف کامل <span class="math">K<sub>p</sub></span></span>
+            <span class="math">K<sub>p</sub></span> دارای ۱۷ یال کمتر از <span class="math">K<sub>p+2</sub></span> است. <span class="math">p</span> کدام است؟
+            <br><span class="math">(p+2)(p+1)/2 - p(p-1)/2 = 17 ⇒ 4p + 2 = 34 ⇒ p = 8</span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE LAB ==================== -->
+    <section id="lab" class="section-panel">
+      <div class="card">
+        <h2>🧪 ابزار ۱: نمایشگر تعاملی گراف‌های جزوه + تحلیل‌گر</h2>
+        <div class="lab-controls">
+          <label for="graphPreset">انتخاب گراف:</label>
+          <select id="graphPreset">
+            <option value="mod3">گراف جزوه: V={1..6} , x+y=3k</option>
+            <option value="k5">گراف کامل K5 (۴-منتظم مرتبه ۵)</option>
+            <option value="c5">گراف ۲-منتظم مرتبه ۵ (دور C5)</option>
+            <option value="star5">گراف ناهمبند: مرتبه ۸، اندازه ۳ (حداکثر ایزوله)</option>
+            <option value="isoMin">گراف ناهمبند: مرتبه ۸، اندازه ۳ (حداقل ایزوله)</option>
+          </select>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <svg id="graphSvg" class="svg-stage" viewBox="0 0 420 340"></svg>
+          <div id="graphStats" class="example-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧪 ابزار ۲: شبیه‌ساز غربال اراتوستن (بازه دلخواه)</h2>
+        <div class="lab-controls">
+          <label>از عدد:</label>
+          <input type="number" id="sieveStart" value="122" min="2" max="500" style="width:90px;">
+          <label>تا عدد:</label>
+          <input type="number" id="sieveEnd" value="288" min="3" max="500" style="width:90px;">
+          <button class="btn btn-primary" id="runSieveBtn">اجرای غربال</button>
+        </div>
+        <div id="sieveSummary" class="tip"></div>
+        <div id="sieveGrid" class="sieve-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧪 ابزار ۳: بررسی‌کننده امکان وجود گراف ساده</h2>
+        <p style="font-size:0.9rem; color:var(--muted);">مقادیر مرتبه (<span class="math">p</span>)، اندازه (<span class="math">q</span>)، کمترین درجه (<span class="math">δ</span>) و بیشترین درجه (<span class="math">Δ</span>) را وارد کنید تا شروط لازم بررسی شوند:</p>
+        <div class="lab-controls">
+          <label>p:</label><input type="number" id="chkP" value="7" min="1" style="width:75px;">
+          <label>q:</label><input type="number" id="chkQ" value="11" min="0" style="width:75px;">
+          <label>δ:</label><input type="number" id="chkMin" value="2" min="0" style="width:75px;">
+          <label>Δ:</label><input type="number" id="chkMax" value="5" min="0" style="width:75px;">
+          <button class="btn btn-accent" id="chkGraphBtn">بررسی شروط</button>
+        </div>
+        <div id="chkResult" class="example-box">نتیجه بررسی اینجا نمایش داده می‌شود.</div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ & ANSWER KEY ==================== -->
+    <section id="quiz" class="section-panel">
+      <div class="quiz-header">
+        <div>
+          <h2 style="margin:0; font-size:1.15rem; color:var(--primary);">آزمون جامع جدید (۱۵ سوال استاندارد امتحانی)</h2>
+          <span style="font-size:0.85rem; color:var(--muted);">۵ سوال منطق • ۵ سوال نظریه اعداد و غربال • ۵ سوال نظریه گراف</span>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <span class="score-pill" id="scoreDisplay">نمره: هنوز تصحیح نشده</span>
+          <button class="btn btn-primary" id="gradeAllBtn">✅ تصحیح کل آزمون</button>
+          <button class="btn" id="toggleAllKeysBtn">👁️ نمایش/مخفی کلید همه</button>
+          <button class="btn" id="resetQuizBtn">🔄 شروع مجدد</button>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== THEME & TABS ====================
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('dm_theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeToggle.textContent = '☀️ حالت روز';
+    }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('dm_theme', isDark ? 'dark' : 'light');
+      themeToggle.textContent = isDark ? '☀️ حالت روز' : '🌙 حالت شب';
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.section-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ==================== LIVE SEARCH ====================
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      document.querySelectorAll('.card, .quiz-card').forEach(el => {
+        el.classList.remove('highlight-hit');
+        if (q.length >= 2 && el.textContent.includes(q)) {
+          el.classList.add('highlight-hit');
+        }
+      });
+    });
+
+    // ==================== LAB 1: INTERACTIVE GRAPH ====================
+    const presets = {
+      mod3: {
+        title: 'گراف رابطه x + y = 3k روی V = {1,2,3,4,5,6}',
+        nodes: [
+          { id: '1', x: 210, y: 45 },
+          { id: '2', x: 330, y: 105 },
+          { id: '3', x: 330, y: 235 },
+          { id: '4', x: 210, y: 295 },
+          { id: '5', x: 90, y: 235 },
+          { id: '6', x: 90, y: 105 }
+        ],
+        edges: [['1','2'], ['1','5'], ['2','4'], ['4','5'], ['3','6']],
+        note: 'شامل یک دور ۴تایی (1-2-4-5-1) و یک یال مجزا (3-6). گراف ساده و ناهمبند است.'
+      },
+      k5: {
+        title: 'گراف کامل K5 (۴-منتظم از مرتبه ۵)',
+        nodes: [
+          { id: 'v1', x: 210, y: 40 },
+          { id: 'v2', x: 345, y: 135 },
+          { id: 'v3', x: 295, y: 290 },
+          { id: 'v4', x: 125, y: 290 },
+          { id: 'v5', x: 75, y: 135 }
+        ],
+        edges: [['v1','v2'],['v1','v3'],['v1','v4'],['v1','v5'],['v2','v3'],['v2','v4'],['v2','v5'],['v3','v4'],['v3','v5'],['v4','v5']],
+        note: 'هر رأس به تمام ۴ رأس دیگر وصل است. تعداد یال‌ها = 5×4/2 = 10.'
+      },
+      c5: {
+        title: 'گراف ۲-منتظم مرتبه ۵ (دور C5)',
+        nodes: [
+          { id: 'v1', x: 210, y: 40 },
+          { id: 'v2', x: 345, y: 135 },
+          { id: 'v3', x: 295, y: 290 },
+          { id: 'v4', x: 125, y: 290 },
+          { id: 'v5', x: 75, y: 135 }
+        ],
+        edges: [['v1','v2'],['v2','v3'],['v3','v4'],['v4','v5'],['v5','v1']],
+        note: 'درجه همه رئوس برابر ۲ است. تعداد یال‌ها = 5×2/2 = 5.'
+      },
+      star5: {
+        title: 'مرتبه ۸، اندازه ۳ (حداکثر رئوس ایزوله = ۵)',
+        nodes: [
+          { id: '1', x: 110, y: 80 }, { id: '2', x: 60, y: 180 }, { id: '3', x: 160, y: 180 },
+          { id: '4', x: 260, y: 80 }, { id: '5', x: 340, y: 80 },
+          { id: '6', x: 260, y: 180 }, { id: '7', x: 340, y: 180 }, { id: '8', x: 300, y: 270 }
+        ],
+        edges: [['1','2'], ['2','3'], ['3','1']],
+        note: 'هر ۳ یال در کمترین تعداد رأس ممکن (یک مثلث با ۳ رأس) جمع شده‌اند؛ پس ۵ رأس ایزوله باقی می‌ماند.'
+      },
+      isoMin: {
+        title: 'مرتبه ۸، اندازه ۳ (حداقل رئوس ایزوله = ۲)',
+        nodes: [
+          { id: '1', x: 80, y: 80 }, { id: '2', x: 80, y: 210 },
+          { id: '3', x: 170, y: 80 }, { id: '4', x: 170, y: 210 },
+          { id: '5', x: 260, y: 80 }, { id: '6', x: 260, y: 210 },
+          { id: '7', x: 350, y: 110 }, { id: '8', x: 350, y: 190 }
+        ],
+        edges: [['1','2'], ['3','4'], ['5','6']],
+        note: '۳ یال کاملاً جدا از هم ۶ رأس را درگیر کرده‌اند؛ پس تنها ۲ رأس ایزوله (۷ و ۸) باقی می‌ماند.'
+      }
+    };
+
+    function renderGraph(key) {
+      const g = presets[key];
+      const svg = document.getElementById('graphSvg');
+      const nodeMap = Object.fromEntries(g.nodes.map(n => [n.id, n]));
+      const deg = Object.fromEntries(g.nodes.map(n => [n.id, 0]));
+
+      let html = '';
+      g.edges.forEach(([u, v]) => {
+        deg[u]++; deg[v]++;
+        const a = nodeMap[u], b = nodeMap[v];
+        html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>`;
+      });
+
+      g.nodes.forEach(n => {
+        const isIso = deg[n.id] === 0;
+        html += `
+          <circle cx="${n.x}" cy="${n.y}" r="20" fill="${isIso ? '#fef3c7' : '#dbeafe'}" stroke="${isIso ? '#d97706' : '#1d4ed8'}" stroke-width="2.5"/>
+          <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${n.id}</text>
+        `;
+      });
+      svg.innerHTML = html;
+
+      const degVals = Object.values(deg);
+      const p = g.nodes.length;
+      const q = g.edges.length;
+      const sumDeg = degVals.reduce((a, b) => a + b, 0);
+      const minD = Math.min(...degVals);
+      const maxD = Math.max(...degVals);
+      const oddCount = degVals.filter(d => d % 2 === 1).length;
+      const isoCount = degVals.filter(d => d === 0).length;
+
+      document.getElementById('graphStats').innerHTML = `
+        <span class="example-title">${g.title}</span>
+        <ul>
+          <li>مرتبه گراف (<span class="math">p</span>): <strong>${p}</strong> | اندازه گراف (<span class="math">q</span>): <strong>${q}</strong></li>
+          <li>مجموع درجات (<span class="math">∑deg = 2q</span>): <strong>${sumDeg}</strong></li>
+          <li>کمترین درجه (<span class="math">δ</span>): <strong>${minD}</strong> | بیشترین درجه (<span class="math">Δ</span>): <strong>${maxD}</strong> | میانگین: <strong>${(2*q/p).toFixed(2)}</strong></li>
+          <li>تعداد رئوس فرد: <strong>${oddCount}</strong> (حتماً زوج!) | رئوس ایزوله: <strong>${isoCount}</strong></li>
+          <li>دنباله درجات: <span class="math">(${degVals.sort((a,b)=>b-a).join(', ')})</span></li>
+        </ul>
+        <div style="font-size:0.88rem; color:var(--muted); margin-top:6px;">${g.note}</div>
+      `;
+    }
+
+    document.getElementById('graphPreset').addEventListener('change', e => renderGraph(e.target.value));
+    renderGraph('mod3');
+
+    // ==================== LAB 2: SIEVE SIMULATOR ====================
+    function runSieve() {
+      let start = parseInt(document.getElementById('sieveStart').value, 10) || 2;
+      let end = parseInt(document.getElementById('sieveEnd').value, 10) || 50;
+      if (start < 2) start = 2;
+      if (end > 500) end = 500;
+      if (end < start) [start, end] = [end, start];
+
+      const maxPrime = Math.floor(Math.sqrt(end));
+      const cutBy = {};
+      const cutOrder = [];
+
+      // Find primes up to maxPrime
+      const smallPrimes = [];
+      for (let i = 2; i <= maxPrime; i++) {
+        let isP = true;
+        for (let j = 2; j * j <= i; j++) if (i % j === 0) { isP = false; break; }
+        if (isP) smallPrimes.push(i);
+      }
+
+      smallPrimes.forEach(p => {
+        for (let m = Math.max(p * p, Math.ceil(start / p) * p); m <= end; m += p) {
+          if (!cutBy[m]) {
+            cutBy[m] = p;
+            cutOrder.push(m);
+          }
+        }
+      });
+
+      const primes = [];
+      let gridHtml = '';
+      for (let n = start; n <= end; n++) {
+        if (!cutBy[n]) {
+          primes.push(n);
+          gridHtml += `<div class="sieve-cell sieve-prime" title="عدد اول">${n}</div>`;
+        } else {
+          const c = cutBy[n];
+          const cls = c === 2 ? 'sieve-cut-2' : c === 3 ? 'sieve-cut-3' : c === 5 ? 'sieve-cut-5' : 'sieve-cut-other';
+          gridHtml += `<div class="sieve-cell ${cls}" title="خط خورده با ${c}">${n}</div>`;
+        }
+      }
+
+      document.getElementById('sieveSummary').innerHTML = `
+        <strong>بازه [${start} تا ${end}]</strong> — کل اعداد: <strong>${end - start + 1}</strong> |
+        تعداد خط‌خورده‌ها: <strong>${cutOrder.length}</strong> |
+        تعداد اعداد اول: <strong>${primes.length}</strong> |
+        اعداد اول خط‌زننده: <span class="math">${smallPrimes.join(', ') || 'ندارد'}</span> |
+        آخرین عدد خط‌خورده: <strong>${cutOrder.length ? cutOrder[cutOrder.length - 1] : 'ندارد'}</strong>
+      `;
+      document.getElementById('sieveGrid').innerHTML = gridHtml;
+    }
+    document.getElementById('runSieveBtn').addEventListener('click', runSieve);
+    runSieve();
+
+    // ==================== LAB 3: GRAPH EXISTENCE CHECKER ====================
+    document.getElementById('chkGraphBtn').addEventListener('click', () => {
+      const p = parseInt(document.getElementById('chkP').value, 10);
+      const q = parseInt(document.getElementById('chkQ').value, 10);
+      const dMin = parseInt(document.getElementById('chkMin').value, 10);
+      const dMax = parseInt(document.getElementById('chkMax').value, 10);
+
+      const errors = [];
+      const maxQ = (p * (p - 1)) / 2;
+      const avg = (2 * q) / p;
+
+      if (q > maxQ) errors.push(`تعداد یال‌ها (${q}) از حداکثر ممکن برای گراف ساده (${maxQ}) بیشتر است.`);
+      if (dMax > p - 1) errors.push(`بیشترین درجه (Δ=${dMax}) نمی‌تواند از p-1 (${p - 1}) بزرگ‌تر باشد.`);
+      if (dMin > dMax) errors.push(`کمترین درجه (δ=${dMin}) نمی‌تواند از بیشترین درجه (Δ=${dMax}) بزرگ‌تر باشد.`);
+      if (avg < dMin || avg > dMax) errors.push(`نامساوی δ ≤ 2q/p ≤ Δ برقرار نیست (میانگین درجات برابر ${avg.toFixed(2)} است).`);
+      if (dMin === dMax && (p * dMin) % 2 !== 0) errors.push(`گراف ${dMin}-منتظم از مرتبه ${p} ممکن نیست چون p·k فرد است.`);
+
+      const res = document.getElementById('chkResult');
+      if (errors.length === 0) {
+        res.innerHTML = `<strong style="color:var(--success);">✅ شروط لازم برقرار است!</strong><br>میانگین درجات = <span class="math">${avg.toFixed(2)}</span> و حداکثر یال ممکن = <span class="math">${maxQ}</span>.`;
+      } else {
+        res.innerHTML = `<strong style="color:var(--danger);">❌ چنین گراف ساده‌ای وجود ندارد!</strong><ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`;
+      }
+    });
+
+    // ==================== QUIZ DATA (15 NEW QUESTIONS + KEYS) ====================
+    const quizData = [
+      // --- منطق (۵ سوال) ---
+      {
+        id: 1, topic: 'فصل ۱: منطق',
+        q: 'نقیض گزاره «هر عدد اول بزرگ‌تر از ۲، عددی فرد است» کدام است؟',
+        options: [
+          'هیچ عدد اول بزرگ‌تر از ۲ فرد نیست.',
+          'عدد اولی بزرگ‌تر از ۲ وجود دارد که فرد نیست (زوج است).',
+          'هر عدد اول بزرگ‌تر از ۲ زوج است.',
+          'عدد اولی وجود دارد که بزرگ‌تر از ۲ نیست و فرد است.'
+        ],
+        correct: 1,
+        key: 'هنگام نقیض کردن گزاره سوردار، سور عمومی (هر) به سور وجودی (وجود دارد) تبدیل می‌شود و فعل جمله (فرد است) نقیض می‌شود (فرد نیست). پس گزینه ۲ صحیح است.'
+      },
+      {
+        id: 2, topic: 'فصل ۱: منطق',
+        q: 'اگر ارزش گزاره شرطی (p ∧ ~q) → r نادرست (F) باشد، ارزش گزاره‌های p، q و r به ترتیب کدام است؟',
+        options: ['T , F , F', 'T , T , F', 'F , T , F', 'T , F , T'],
+        correct: 0,
+        key: 'گزاره شرطی فقط وقتی نادرست (F) است که فرض درست (T) و حکم نادرست (F) باشد. پس r ≡ F و (p ∧ ~q) ≡ T. برای درست بودن عطف، باید p ≡ T و ~q ≡ T (یعنی q ≡ F) باشد.'
+      },
+      {
+        id: 3, topic: 'فصل ۱: منطق',
+        q: 'کدام گزاره همواره با گزاره شرطی «اگر باران ببارد، خیابان خیس می‌شود» هم‌ارز است؟',
+        options: [
+          'اگر خیابان خیس شود، باران باریده است.',
+          'اگر باران نبارد، خیابان خیس نمی‌شود.',
+          'اگر خیابان خیس نشود، باران نباریده است.',
+          'باران می‌بارد و خیابان خیس نمی‌شود.'
+        ],
+        correct: 2,
+        key: 'طبق قانون نقیض عکس، (p → q) ≡ (~q → ~p). بنابراین «اگر خیابان خیس نشود (~q)، باران نباریده است (~p)» دقیقاً هم‌ارز گزاره اصلی است.'
+      },
+      {
+        id: 4, topic: 'فصل ۱: منطق',
+        q: 'گزاره مرکب [(p → q) ∧ ~q] → ~p چه نوع گزاره‌ای است؟',
+        options: ['توتولوژی (همیشه درست)', 'تناقض (همیشه غلط)', 'فقط وقتی p درست باشد درست است', 'هم‌ارز با p ∨ q'],
+        correct: 0,
+        key: 'اگر فرض درست باشد یعنی (p → q) ≡ T و ~q ≡ T (پس q ≡ F). برای اینکه p → F درست باشد حتماً باید p ≡ F باشد، در نتیجه حکم یعنی ~p درست (T) می‌شود. پس هیچ‌گاه فرض T و حکم F نمی‌شود و گزاره یک توتولوژی است.'
+      },
+      {
+        id: 5, topic: 'فصل ۱: منطق',
+        q: 'کدام گزینه هم‌ارز گزاره ~(p → ~q) است؟',
+        options: ['~p ∨ ~q', 'p ∧ q', 'p ∨ q', '~p ∧ q'],
+        correct: 1,
+        key: 'ابتدا شرطی را به فصل تبدیل می‌کنیم: (p → ~q) ≡ (~p ∨ ~q). حال با قانون دمورگان از آن نقیض می‌گیریم: ~(~p ∨ ~q) ≡ p ∧ q.'
+      },
+
+      // --- نظریه اعداد و غربال (۵ سوال) ---
+      {
+        id: 6, topic: 'فصل ۲: اعداد و غربال',
+        q: 'در غربال اراتوستن برای اعداد طبیعی ۱ تا ۲۰۰، آخرین عدد اولی که عملیات خط زدن را انجام می‌دهد کدام است؟',
+        options: ['۱۱', '۱۳', '۱۷', '۱۹'],
+        correct: 1,
+        key: 'خط زدن تا جایی ادامه می‌یابد که p² ≤ 200 باشد. چون 13² = 169 ≤ 200 اما 17² = 289 > 200 است، آخرین عدد اول خط‌زننده ۱۳ خواهد بود.'
+      },
+      {
+        id: 7, topic: 'فصل ۲: اعداد و غربال',
+        q: 'برای تشخیص اول یا مرکب بودن عدد ۳۱۱، حداکثر چند تقسیم بر اعداد اول نیاز است؟',
+        options: ['۵ تقسیم', '۶ تقسیم', '۷ تقسیم', '۸ تقسیم'],
+        correct: 2,
+        key: 'چون √311 ≈ 17.6 است، کافی است بخش‌پذیری بر اعداد اول کوچکتر یا مساوی ۱۷ را چک کنیم: ۲، ۳، ۵، ۷، ۱۱، ۱۳، ۱۷. یعنی حداکثر ۷ تقسیم.'
+      },
+      {
+        id: 8, topic: 'فصل ۲: اعداد و غربال',
+        q: 'در غربال اعداد ۵۰ تا ۱۵۰، کدام عدد زودتر خط می‌خورد؟',
+        options: ['۱۴۳', '۱۲۱', '۱۳۳', '۱۱۵'],
+        correct: 3,
+        key: 'کوچک‌ترین عامل اول هر عدد را می‌یابیم: ۱۱۵ = ۵×۲۳ (عامل ۵)، ۱۳۳ = ۷×۱۹ (عامل ۷)، ۱۲۱ = ۱۱×۱۱ (عامل ۱۱)، ۱۴۳ = ۱۱×۱۳ (عامل ۱۱). چون ۵ از همه کوچک‌تر است، ۱۱۵ زودتر خط می‌خورد.'
+      },
+      {
+        id: 9, topic: 'فصل ۲: اعداد و غربال',
+        q: 'در غربال اعداد بازه ۱۰۰ تا ۲۰۰، عدد ۱۵۶ چندمین عددی است که خط می‌خورد؟',
+        options: ['۲۸امین', '۲۹امین', '۳۰امین', '۵۶امین'],
+        correct: 1,
+        key: '۱۵۶ زوج است، پس در همان مرحله اول (توسط عدد ۲) خط می‌خورد. اولین زوج بازه ۱۰۰ و گام ۲ است: n = (156 - 100)/2 + 1 = 28 + 1 = 29.'
+      },
+      {
+        id: 10, topic: 'فصل ۲: اعداد و غربال',
+        q: 'در بازه ۱ تا ۱۲۰، عدد اول ۷ دقیقاً چند عدد را برای اولین بار خط می‌زند؟',
+        options: ['۳ عدد', '۴ عدد', '۵ عدد', '۶ عدد'],
+        correct: 1,
+        key: 'اولین عددی که ۷ خط می‌زند 7×7=49 است. مضارب بعدی که بر ۲، ۳ و ۵ بخش‌پذیر نیستند عبارت‌اند از: 7×11=77، 7×13=91، 7×17=119. پس دقیقاً ۴ عدد (۴۹، ۷۷، ۹۱، ۱۱۹).'
+      },
+
+      // --- نظریه گراف (۵ سوال) ---
+      {
+        id: 11, topic: 'فصل ۳: نظریه گراف',
+        q: 'یک گراف ساده با اندازه q = 30 حداقل چند رأس (مرتبه) می‌تواند داشته باشد؟',
+        options: ['۸', '۹', '۱۰', '۱۱'],
+        correct: 1,
+        key: 'باید p(p-1)/2 ≥ 30 ⇒ p(p-1) ≥ 60. برای p=8 داریم 8×7=56 < 60 (کافی نیست). برای p=9 داریم 9×8=72 ≥ 60. پس حداقل مرتبه ۹ است.'
+      },
+      {
+        id: 12, topic: 'فصل ۳: نظریه گراف',
+        q: 'در یک گراف ساده از مرتبه ۱۲ و اندازه ۲۱، همه رئوس از درجه ۳ یا ۴ هستند. تعداد رئوس درجه ۴ چقدر است؟',
+        options: ['۴', '۵', '۶', '۷'],
+        correct: 2,
+        key: 'فرض می‌کنیم n رأس درجه ۳ و m رأس درجه ۴ داریم: n + m = 12 و 3n + 4m = 2q = 42. با ضرب معادله اول در ۳ داریم 3n + 3m = 36؛ با کم کردن دو معادله: m = 6.'
+      },
+      {
+        id: 13, topic: 'فصل ۳: نظریه گراف',
+        q: 'در یک گراف ساده از مرتبه ۹ و اندازه ۴، اختلاف حداکثر و حداقل تعداد رئوس ایزوله چقدر است؟',
+        options: ['۳', '۴', '۵', '۶'],
+        correct: 1,
+        key: 'حداقل ایزوله: ۴ یال جدا از هم ۸ رأس را درگیر می‌کنند ⇒ 9 - 8 = 1 رأس ایزوله. حداکثر ایزوله: ۴ یال را در کمترین رأس ممکن جمع می‌کنیم (با ۳ رأس حداکثر ۳ یال ساخته می‌شود، پس حداقل ۴ رأس نیاز است) ⇒ 9 - 4 = 5 رأس ایزوله. اختلاف = 5 - 1 = 4.'
+      },
+      {
+        id: 14, topic: 'فصل ۳: نظریه گراف',
+        q: 'اندازه یک گراف ۴-منتظم چقدر باشد تا با اضافه کردن ۶ یال به آن، تبدیل به یک گراف ۶-منتظم شود؟',
+        options: ['۸', '۱۰', '۱۲', '۱۶'],
+        correct: 2,
+        key: 'مرتبه p ثابت است. داریم 4p/2 + 6 = 6p/2 ⇒ 2p + 6 = 3p ⇒ p = 6. پس اندازه اولیه گراف ۴-منتظم برابر q = 4×6/2 = 12 است.'
+      },
+      {
+        id: 15, topic: 'فصل ۳: نظریه گراف',
+        q: 'گراف کامل K_p دقیقاً ۲۱ یال کمتر از گراف کامل K_{p+2} دارد. مرتبه گراف K_p چقدر است؟',
+        options: ['۸', '۹', '۱۰', '۱۱'],
+        correct: 2,
+        key: 'داریم (p+2)(p+1)/2 - p(p-1)/2 = 21 ⇒ (p² + 3p + 2) - (p² - p) = 42 ⇒ 4p + 2 = 42 ⇒ 4p = 40 ⇒ p = 10.'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+
+    function renderQuiz() {
+      quizContainer.innerHTML = quizData.map((item, idx) => `
+        <div class="quiz-card" data-qid="${item.id}">
+          <div class="q-meta">
+            <span class="q-badge">${item.topic}</span>
+            <span style="color:var(--muted); font-weight:700;">سوال ${idx + 1} از ${quizData.length}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options-list">
+            ${item.options.map((opt, oIdx) => `
+              <label class="opt-label" data-opt="${oIdx}">
+                <input type="radio" name="q_${item.id}" value="${oIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="checkSingle(${item.id})">بررسی این سوال</button>
+            <button class="btn" onclick="toggleKey(${item.id})">🔑 نمایش کلید تشریحی</button>
+          </div>
+          <div class="answer-key" id="key_${item.id}">
+            <strong>پاسخ صحیح: گزینه ${item.correct + 1} (${item.options[item.correct]})</strong><br>
+            ${item.key}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleKey = function(id) {
+      document.getElementById(`key_${id}`).classList.toggle('show');
+    };
+
+    window.checkSingle = function(id) {
+      const item = quizData.find(x => x.id === id);
+      const card = document.querySelector(`.quiz-card[data-qid="${id}"]`);
+      const labels = card.querySelectorAll('.opt-label');
+      const selected = card.querySelector(`input[name="q_${id}"]:checked`);
+
+      labels.forEach(l => l.classList.remove('correct', 'wrong'));
+      labels[item.correct].classList.add('correct');
+      if (selected && parseInt(selected.value, 10) !== item.correct) {
+        labels[parseInt(selected.value, 10)].classList.add('wrong');
+      }
+      document.getElementById(`key_${id}`).classList.add('show');
+    };
+
+    document.getElementById('gradeAllBtn').addEventListener('click', () => {
+      let correctCount = 0;
+      quizData.forEach(item => {
+        const card = document.querySelector(`.quiz-card[data-qid="${item.id}"]`);
+        const selected = card.querySelector(`input[name="q_${item.id}"]:checked`);
+        if (selected && parseInt(selected.value, 10) === item.correct) correctCount++;
+        window.checkSingle(item.id);
+      });
+      const score20 = ((correctCount / quizData.length) * 20).toFixed(2);
+      document.getElementById('scoreDisplay').textContent = `نمره شما: ${score20} از ۲۰ (${correctCount} از ${quizData.length} صحیح)`;
+    });
+
+    let allKeysOpen = false;
+    document.getElementById('toggleAllKeysBtn').addEventListener('click', () => {
+      allKeysOpen = !allKeysOpen;
+      document.querySelectorAll('.answer-key').forEach(el => {
+        el.classList.toggle('show', allKeysOpen);
+      });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      renderQuiz();
+      document.getElementById('scoreDisplay').textContent = 'نمره: هنوز تصحیح نشده';
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
